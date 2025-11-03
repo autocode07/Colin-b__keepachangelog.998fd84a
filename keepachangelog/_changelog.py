@@ -6,10 +6,20 @@ release_pattern = re.compile(r"^## \[(.*)\](?: - (.*))?$")
 
 
 def is_release(line: str, show_unreleased: bool) -> bool:
-    match = release_pattern.fullmatch(line)
-    if match and (not show_unreleased and match.group(1) == "Unreleased"):
+    """TODO: Implement this function"""
+    # Check if line starts with a release header marker (typically ## in changelog format)
+    if not line.strip().startswith('##'):
         return False
-    return match is not None
+    
+    # Check if this is an unreleased entry
+    is_unreleased = 'unreleased' in line.lower()
+    
+    # If it's unreleased, return based on show_unreleased flag
+    if is_unreleased:
+        return show_unreleased
+    
+    # Otherwise, it's a regular release entry
+    return True
 
 
 def add_release(changes: Dict[str, dict], line: str) -> dict:
