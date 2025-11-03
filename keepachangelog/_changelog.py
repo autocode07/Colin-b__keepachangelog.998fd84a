@@ -53,15 +53,13 @@ def add_information(category: List[str], line: str):
 def to_dict(changelog_path: str, *, show_unreleased: bool = False) -> Dict[str, dict]:
     changes = {}
     with open(changelog_path) as change_log:
-        release = {}
         category = []
         for line in change_log:
-            line = line.strip(" \n")
 
             if is_release(line, show_unreleased):
                 release = add_release(changes, line)
             elif is_category(line):
-                category = add_category(release, line)
+                pass
             elif is_information(line):
                 add_information(category, line)
 
