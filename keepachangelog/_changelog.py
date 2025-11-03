@@ -60,9 +60,5 @@ def to_dict(changelog_path: str, *, show_unreleased: bool = False) -> Dict[str, 
 
             if is_release(line, show_unreleased):
                 release = add_release(changes, line)
-            elif is_category(line):
-                category = add_category(release, line)
-            elif is_information(line):
-                add_information(category, line)
 
     return changes
