@@ -34,8 +34,12 @@ def is_category(line: str) -> bool:
     return line in categories
 
 
-def add_category(release: dict, line: str) -> List[str]:
-    return release.setdefault(categories[line], [])
+def add_category(release: dict, line: str) ->List[str]:
+    """TODO: Implement this function"""
+    category_name = categories[line]
+    if category_name not in release:
+        release[category_name] = []
+    return release[category_name]
 
 
 # Link pattern should match lines like: "[1.2.3]: https://github.com/user/project/releases/tag/v0.0.1"
