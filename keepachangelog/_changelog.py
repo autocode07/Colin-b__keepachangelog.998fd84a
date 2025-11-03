@@ -43,7 +43,24 @@ link_pattern = re.compile(r"^\[(.*)\]: (.*)$")
 
 
 def is_information(line: str) -> bool:
-    return line and not link_pattern.fullmatch(line)
+    """TODO: Implement this function"""
+    # Skip empty lines
+    if not line.strip():
+        return False
+    
+    # Skip release lines
+    if release_pattern.fullmatch(line):
+        return False
+    
+    # Skip category lines
+    if line in categories:
+        return False
+    
+    # Skip link reference lines
+    if link_pattern.fullmatch(line):
+        return False
+    
+    return True
 
 
 def add_information(category: List[str], line: str):
