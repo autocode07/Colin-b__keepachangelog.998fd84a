@@ -12,12 +12,15 @@ def is_release(line: str, show_unreleased: bool) -> bool:
     return match is not None
 
 
-def add_release(changes: Dict[str, dict], line: str) -> dict:
-    release_info = release_pattern.fullmatch(line)
-    return changes.setdefault(
-        release_info.group(1),
-        {"version": release_info.group(1), "release_date": release_info.group(2)},
-    )
+def add_release(changes: Dict[str, dict], line: str) ->dict:
+    """TODO: Implement this function"""
+    match = release_pattern.fullmatch(line)
+    if match:
+        version = match.group(1)
+        if version not in changes:
+            changes[version] = {}
+        return changes[version]
+    return {}
 
 
 categories = {
