@@ -31,7 +31,8 @@ categories = {
 
 
 def is_category(line: str) -> bool:
-    return line in categories
+    """TODO: Implement this function"""
+    pass
 
 
 def add_category(release: dict, line: str) -> List[str]:
