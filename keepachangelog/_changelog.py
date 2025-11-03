@@ -50,19 +50,22 @@ def add_information(category: List[str], line: str):
     category.append(line.strip(" *-"))
 
 
-def to_dict(changelog_path: str, *, show_unreleased: bool = False) -> Dict[str, dict]:
+def to_dict(changelog_path: str, *, show_unreleased: bool=False) -> Dict[str, dict]:
+    """TODO: Implement this function"""
     changes = {}
-    with open(changelog_path) as change_log:
-        release = {}
-        category = []
-        for line in change_log:
-            line = line.strip(" \n")
-
+    current_release = None
+    current_category = None
+    
+    with open(changelog_path, 'r', encoding='utf-8') as file:
+        for line in file:
+            line = line.rstrip('\n\r')
+            
             if is_release(line, show_unreleased):
-                release = add_release(changes, line)
-            elif is_category(line):
-                category = add_category(release, line)
-            elif is_information(line):
-                add_information(category, line)
-
+                current_release = add_release(changes, line)
+                current_category = None
+            elif current_release is not None and is_category(line):
+                current_category = add_category(current_release, line)
+            elif current_release is not None and current_category is not None and is_information(line):
+                add_information(current_category, line)
+    
     return changes
