@@ -51,7 +51,6 @@ def add_information(category: List[str], line: str):
 
 
 def to_dict(changelog_path: str, *, show_unreleased: bool = False) -> Dict[str, dict]:
-    changes = {}
     with open(changelog_path) as change_log:
         release = {}
         category = []
@@ -66,3 +65,4 @@ def to_dict(changelog_path: str, *, show_unreleased: bool = False) -> Dict[str, 
                 add_information(category, line)
 
     return changes
+    changes = {}
